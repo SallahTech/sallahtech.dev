@@ -1,11 +1,16 @@
 ---
-title: "The linter that never ran"
+title: The linter that never ran
 date: 2026-12-14
-summary: "We had ESLint, a config and a pre-commit hook. None of it had ever checked a single one of our 6,378 TypeScript files. Here is how I found out, and how I switched it on without blocking the whole team."
-tags: [typescript, eslint, code-quality]
-draft: true
+summary: >-
+  We had ESLint, a config and a pre-commit hook. None of it had ever checked a
+  single one of our 6,378 TypeScript files. Here is how I found out, and how I
+  switched it on without blocking the whole team.
+tags:
+  - typescript
+  - eslint
+  - code-quality
+draft: false
 ---
-
 We had a linter. We had a config file. We had a pre-commit hook that ran it on every commit.
 
 It had never checked a single one of our 6,378 TypeScript files.
@@ -21,8 +26,8 @@ The keyword 'interface' is reserved
 That error means ESLint is reading TypeScript as if it were plain JavaScript. So I went looking at what it was actually doing, and found three problems stacked on top of each other:
 
 1. **The config it loaded had no TypeScript parser.** Any `.ts` or `.tsx` file it touched, it couldn't read.
-2. **A second, stricter config sat right next to it and was never loaded.** Even if it had been, it ignored every file.
-3. **The lint script and the commit hook only looked at `.js` files.** So the first two problems never showed up. ESLint ran on every commit, found nothing to check, and passed.
+1. **A second, stricter config sat right next to it and was never loaded.** Even if it had been, it ignored every file.
+1. **The lint script and the commit hook only looked at `.js` files.** So the first two problems never showed up. ESLint ran on every commit, found nothing to check, and passed.
 
 Every commit went through a green check that meant nothing. Everyone on the team, me included, assumed the code was being linted.
 
