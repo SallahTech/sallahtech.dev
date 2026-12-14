@@ -6,8 +6,7 @@ export const SITE = {
   email: "sallahbbc@gmail.com",
   github: "https://github.com/SallahTech",
   linkedin: "https://www.linkedin.com/in/sallah-baboucarr/",
-  // TODO: replace with a real booking link (e.g. Cal.com)
-  booking: "mailto:sallahbbc@gmail.com?subject=Project%20enquiry",
+  booking: "https://cal.com/sallahtech/intro",
   // TODO: put your CV PDF in /public and point to it
   cv: "/Baboucarr_Sallah_CV.pdf",
   location: "Kyrenia, 35.3°N",
