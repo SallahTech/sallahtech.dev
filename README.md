@@ -57,11 +57,11 @@ They are saved to `public/projects/`. Commit them.
 
 ## Before launch
 
-- [ ] Put your CV PDF in `public/` and check `SITE.cv`
-- [ ] Set a real booking link in `SITE.booking`
-- [ ] Add the RotaSnap and PingBot repos in `projects.ts` once they are public
-- [ ] Set your real prices in `SERVICES`
+- [x] Put your CV PDF in `public/` and check `SITE.cv`
+- [x] Set a real booking link in `SITE.booking`
+- [x] Add the RotaSnap and PingBot repos in `projects.ts` once they are public
+- [x] Set your real prices in `SERVICES`
 - [ ] Wire the ticker to PingBot (`src/components/Ticker.tsx`)
-- [ ] Deploy on Vercel and point sallahtech.dev at it
+- [x] Deploy on Vercel and point sallahtech.dev at it
 
 Everything respects `prefers-reduced-motion`: no smooth scroll, no scroll effects, and a still globe.

@@ -6,7 +6,6 @@ export type Project = {
   host: string;
   pitch: string;
   live: { label: string; href: string };
-  // TODO: fill in repos that are still null once they are public
   repo: string | null;
   stack: string[];
   // Created by `yarn shots` (scripts/screenshots.mjs)
@@ -22,7 +21,7 @@ export const PROJECTS: Project[] = [
     pitch:
       "Photo of a work rota in, shifts in your calendar out. A smudged cell gets flagged, never guessed.",
     live: { label: "Open the app", href: "https://rotasnap.app" },
-    repo: null,
+    repo: "https://github.com/SallahTech/onShift",
     stack: ["Vision AI", "PWA", "Calendar sync"],
   },
   {
@@ -55,7 +54,7 @@ export const PROJECTS: Project[] = [
     pitch:
       "Uptime alerts in Telegram. It watches everything on this page and feeds the ticker at the top.",
     live: { label: "Add to Telegram", href: "https://getpingbot.vercel.app" },
-    repo: null,
+    repo: "https://github.com/SallahTech/pingBot",
     stack: ["Node", "Telegram Bot API", "Railway"],
   },
 ];
