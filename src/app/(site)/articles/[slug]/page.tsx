@@ -26,7 +26,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "article",
       publishedTime: article.date,
       url: `https://${SITE.domain}/articles/${article.slug}`,
+      authors: ["Baboucarr Sallah"],
+      // Setting openGraph here replaces the site-wide one, so repeat the image.
+      images: ["/opengraph-image.png"],
     },
+    twitter: {
+      card: "summary_large_image",
+      title: article.title,
+      description: article.summary,
+      images: ["/opengraph-image.png"],
+    },
+    authors: [{ name: "Baboucarr Sallah", url: `https://${SITE.domain}` }],
   };
 }
 
