@@ -1,11 +1,14 @@
 export type DemoKind = "rota" | "argus" | "apply" | "ping";
 
 export type Project = {
-  id: DemoKind;
+  id: string;
+  // A small playable demo for the "Try it" tab. Cards without one show the screenshot only.
+  demo?: DemoKind;
   name: string;
   host: string;
   pitch: string;
   live: { label: string; href: string };
+  // null = private repo
   repo: string | null;
   stack: string[];
   // Created by `yarn shots` (scripts/screenshots.mjs)
@@ -14,7 +17,19 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
+    id: "asset",
+    shot: "/projects/assetchaser.png",
+    name: "AssetChaser",
+    host: "assetchaser.sallahtech.dev",
+    pitch:
+      "One link for clients to send files, answers and sign-offs. It chases them for you, and stops once everything is in.",
+    live: { label: "Try the demo", href: "https://assetchaser.sallahtech.dev" },
+    repo: null,
+    stack: ["Client portal", "Reminders", "Signed file links"],
+  },
+  {
     id: "rota",
+    demo: "rota",
     shot: "/projects/rotasnap.png",
     name: "RotaSnap",
     host: "rotasnap.app",
@@ -26,6 +41,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "argus",
+    demo: "argus",
     shot: "/projects/argus.png",
     name: "Argus",
     host: "argus.sallahtech.dev",
@@ -36,7 +52,30 @@ export const PROJECTS: Project[] = [
     stack: ["Claude", "GitHub API", "Postgres"],
   },
   {
+    id: "chrono",
+    shot: "/projects/chronoloom.png",
+    name: "ChronoLoom",
+    host: "chronoloom.sallahtech.dev",
+    pitch:
+      "Test a founder decision before you spend your runway on it. Each path runs 2,000 times and shows when the money runs out.",
+    live: { label: "Open the sandbox", href: "https://chronoloom.sallahtech.dev" },
+    repo: null,
+    stack: ["Monte Carlo", "Scenario modelling", "Share links"],
+  },
+  {
+    id: "flight",
+    shot: "/projects/flightclaim.png",
+    name: "FlightClaim",
+    host: "flightclaim.sallahtech.dev",
+    pitch:
+      "Delayed or cancelled? Enter the flight and see what you're owed under EU, UK or Turkish rules, with a link to every rule.",
+    live: { label: "Check a flight", href: "https://flightclaim.sallahtech.dev/en" },
+    repo: null,
+    stack: ["Next.js", "Postgres", "PDF letters"],
+  },
+  {
     id: "apply",
+    demo: "apply",
     shot: "/projects/applykit.png",
     name: "ApplyKit",
     host: "tailormicv.com",
@@ -48,6 +87,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "ping",
+    demo: "ping",
     shot: "/projects/pingbot.png",
     name: "PingBot",
     host: "telegram",

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://sallahtech.dev"),
   title: "Baboucarr Sallah: software that reads, writes and stays up",
   description:
-    "Product engineer building AI features, fast React apps and reliable products. Four of them are live; try them on the page.",
+    "Product engineer building AI features, fast React apps and reliable products. Seven of them are live; try them on the page.",
   openGraph: {
     title: "Baboucarr Sallah",
     description: "Software that reads, writes and stays up.",

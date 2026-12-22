@@ -14,6 +14,10 @@ const TABS = [
 
 function Tabs({ project }: { project: Project }) {
   const [tab, setTab] = useState<(typeof TABS)[number]["id"]>("preview");
+  if (!project.demo) {
+    return <Preview src={project.shot} host={project.host} alt={`Screenshot of ${project.name}`} />;
+  }
+  const demo = project.demo;
   return (
     <div>
       <div role="tablist" aria-label={`${project.name} views`} className="mb-3 flex gap-1 rounded-lg bg-[#0b0b0a] p-1 font-mono text-[13px] sm:w-fit">
@@ -44,7 +48,7 @@ function Tabs({ project }: { project: Project }) {
           {tab === "preview" ? (
             <Preview src={project.shot} host={project.host} alt={`Screenshot of ${project.name}`} />
           ) : (
-            <Demo kind={project.id} />
+            <Demo kind={demo} />
           )}
         </motion.div>
       </AnimatePresence>
@@ -88,7 +92,7 @@ function Card({ project, index }: { project: Project; index: number }) {
               GitHub ↗
             </a>
           ) : (
-            <span className="text-dim">Code coming soon</span>
+            <span className="text-dim">Private repo</span>
           )}
         </div>
         <span className="font-mono text-xs text-dim">{project.stack.join(" · ")}</span>
@@ -102,12 +106,12 @@ export function Work() {
     <section id="work" className="mx-auto max-w-[1320px] px-8 pb-10 pt-32">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <h2 className="font-display text-[clamp(44px,6vw,88px)] font-extrabold leading-[0.92] tracking-[-0.045em]">
-          <WordReveal text="Four products." className="block" />
+          <WordReveal text="Seven products." className="block" />
           <WordReveal text="All live. Try them." className="block text-dim" />
         </h2>
         <Reveal delay={0.2}>
           <p className="max-w-[300px] font-mono text-[13px] text-muted">
-            Every card is a small working demo, and links to the real thing and its code.
+            Every card links to the real thing. Four of them have a small demo you can play with right here.
           </p>
         </Reveal>
       </div>
