@@ -1,16 +1,21 @@
 ---
-title: "How this site is built"
+title: How this site is built
 date: 2026-12-14
-summary: "A spinning globe, smooth scrolling, live demos and a writing editor, on a page that still loads fast. What I used, what broke, and what I'd tell myself before starting."
-tags: [nextjs, threejs, performance]
-draft: true
+summary: >-
+  A spinning globe, smooth scrolling, live demos and a writing editor, on a page
+  that still loads fast. What I used, what broke, and what I'd tell myself
+  before starting.
+tags:
+  - nextjs
+  - threejs
+  - performance
+draft: false
 ---
-
 This site has two jobs. Recruiters should see what I can build in under a minute. Clients should see that I can build their thing, what it costs, and how to book a call. Everything below came from those two jobs.
 
 ## The idea: show, don't list
 
-Most portfolios are a grid of cards with a screenshot and three tech badges. I wanted each project to be something you could try. So every card has two tabs: **Preview**, a screenshot of the live product, and **Try it**, a small working demo of the one thing that product does best.
+Most portfolios are a grid of cards with a screenshot and three tech badges. I wanted each project to be something you could try. So the cards have two tabs: **Preview**, a screenshot of the live product, and **Try it**, a small working demo of the one thing that product does best. Not every project has a demo yet, but every one links to the real thing.
 
 The design went through three versions. The first was a clean editorial layout. It looked fine and said nothing. The second leaned into a "control room" look: dark, monospace, status lights. Closer. The third kept that mood and added the globe, a live ticker and scroll motion. That one stuck, because it feels like the things I build: software that watches, reads and stays up.
 
@@ -28,8 +33,8 @@ The design went through three versions. The first was a clean editorial layout. 
 The globe is the heaviest thing on the page, so it has strict rules:
 
 1. **It loads last.** It's imported only in the browser, after the page is already usable.
-2. **It stops when you can't see it.** Once it scrolls off screen, it stops rendering frames.
-3. **It stays still for anyone who asks.** With reduced motion turned on, it renders once and stops.
+1. **It stops when you can't see it.** Once it scrolls off screen, it stops rendering frames.
+1. **It stays still for anyone who asks.** With reduced motion turned on, it renders once and stops.
 
 ```tsx
 const Globe = dynamic(() => import("./globe/Globe"), { ssr: false });
