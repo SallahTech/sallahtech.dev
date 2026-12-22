@@ -8,6 +8,9 @@ const SHOTS = [
   { id: "argus", url: "https://argus.sallahtech.dev/?repo=argus" },
   { id: "applykit", url: "https://tailormicv.com" },
   { id: "pingbot", url: "https://getpingbot.vercel.app" },
+  { id: "assetchaser", url: "https://assetchaser.sallahtech.dev" },
+  { id: "chronoloom", url: "https://chronoloom.sallahtech.dev" },
+  { id: "flightclaim", url: "https://flightclaim.sallahtech.dev/en" },
 ];
 
 const OUT = new URL("../public/projects/", import.meta.url);

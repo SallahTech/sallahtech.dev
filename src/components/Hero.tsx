@@ -70,7 +70,7 @@ export function Hero() {
           className="mt-8 max-w-[540px] text-[19px] leading-relaxed text-[#c9c6ba]"
         >
           I&apos;m Baboucarr. I lead a frontend team on trading software for 20+ brokerages, and I
-          run four products of my own. Move your cursor over the globe, then scroll down and break
+          run seven products of my own. Move your cursor over the globe, then scroll down and break
           things.
         </motion.p>
       </motion.div>
